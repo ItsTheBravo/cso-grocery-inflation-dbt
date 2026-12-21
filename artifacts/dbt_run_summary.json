@@ -1,0 +1,30 @@
+{
+  "completed_at_utc": "2026-12-22T19:15:52Z",
+  "dbt_version": "1.12.8",
+  "dbt_duckdb_version": "1.12.0",
+  "duckdb_version": "2.0.1",
+  "freshness": {
+    "measured_from": "the time the CSO published each table",
+    "dbt_status": {
+      "raw_cso_rsi_2021_base": "pass",
+      "raw_cso_cpi_food": "pass"
+    },
+    "worst_status": "pass",
+    "data_loaded_from": "saved extract",
+    "stale_data_stops_this_build": false,
+    "too_old_from": "2027-01-31"
+  },
+  "models_count": 10,
+  "models_by_materialization": {
+    "view": 6,
+    "table": 3,
+    "incremental": 1
+  },
+  "snapshots_count": 1,
+  "data_tests_total": 92,
+  "data_tests_generic": 75,
+  "data_tests_custom_sql": 17,
+  "data_tests_passed": 92,
+  "all_tests_passed": true,
+  "static_docs_generated": true
+}

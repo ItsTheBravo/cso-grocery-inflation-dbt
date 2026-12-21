@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: fct_food_inflation_monthly
+    description: >
+      Prices by item and month from January 2019, with yearly and monthly changes and the gap to all prices.
+      Incremental: each run replaces the latest four months and adds new ones, and leaves older months alone. A test
+      compares the whole table with CPM24, so a correction to an older month is noticed.
+    columns:
+      - name: cpi_series_month_key
+        data_tests: [unique, not_null]
+      - name: month_date
+        data_tests: [not_null]
+      - name: coicop_code
+        data_tests: [not_null]
+      - name: cpi_index_dec2023_base
+        data_tests:
+          - not_null
+          - index_in_range:
+              arguments: { low: 40, high: 200 }
+
+  - name: mart_food_category_surge_ranking
+    description: >
+      Which foods rose fastest? One row per item, with its price change since January 2019 and over shorter periods.
+      The most detailed items are ranked against each other (`rank_within_leaf_items`), and so are the 16 broader classes.
+      `rank_within_leaf_items_on_yearly_avg` repeats the ranking on yearly averages, since some places depend on the
+      months compared.
+    columns:
+      - name: coicop_code
+        data_tests: [unique, not_null]
+      - name: coicop_label
+        data_tests: [not_null]
+      - name: index_latest
+        data_tests: [not_null]
+
+  - name: mart_grocery_price_vs_volume
+    description: >
+      Food prices next to retail sales, month by month from January 2019 (2021 = 100), for five retail sales series.
+      Volume is the CSO's estimate of the quantity sold: sales value with price changes taken out.
+    columns:
+      - name: rsi_sector_month_key
+        data_tests: [unique, not_null]
+      - name: month_date
+        data_tests: [not_null]
+      - name: nace_sector_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_cso__retail_sales_unified')
+                field: nace_sector_code
+      - name: food_cpi_rebased_avg2021
+        data_tests: [not_null]
+      - name: volume_index_sa_2021base
+        data_tests:
+          - not_null
+          - index_in_range:
+              arguments: { low: 40, high: 200 }
+      - name: value_index_sa_2021base
+        data_tests:
+          - not_null
+          - index_in_range:
+              arguments: { low: 40, high: 200 }
+
+  - name: mart_retail_vs_2019_and_2021
+    description: >
+      Did retail volumes move with prices? One row per retail sales series: its latest 12 months against its 2019 average and
+      its 2021 average, with food prices over the same periods. The 2019 figures come from the older CSO series joined on
+      (`source_of_2019_figures`), so they are approximate.
+    columns:
+      - name: nace_sector_code
+        data_tests: [unique, not_null]
+      - name: months_in_latest_year
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [12]
+                quote: false
+      - name: volume_change_vs_2019_pct
+        data_tests: [not_null]
+      - name: volume_change_vs_2021_pct
+        data_tests: [not_null]
+      - name: source_of_2019_figures
+        description: "Where the 2019 figures come from. Read from the data, not typed in."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Older CSO series (RSM05), joined on at its 2021 average"]
+      - name: series_agree_within_2_pct
+        description: >
+          Do the two CSO series still match in 2023, after being joined at 2021? True for the three food sectors. False for
+          wider retail (X1330 and V3970), which is about 8% apart, so don't rely on its comparison with 2019.
+        data_tests: [not_null]

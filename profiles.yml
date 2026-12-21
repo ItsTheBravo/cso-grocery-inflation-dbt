@@ -1,0 +1,7 @@
+cso_grocery_inflation:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CSO_DUCKDB_PATH', 'data/warehouse/cso_grocery.duckdb') }}"
+      threads: 4

@@ -1,0 +1,367 @@
+{
+  "generated_at_utc": "2026-12-22T19:32:49Z",
+  "cso_releases": [
+    {
+      "cso_table_id": "CPM24",
+      "published": "2026-12-10",
+      "first_month": "201801",
+      "last_month": "202611"
+    },
+    {
+      "cso_table_id": "RSM05",
+      "published": "2024-07-30",
+      "first_month": "201801",
+      "last_month": "202406"
+    },
+    {
+      "cso_table_id": "RSM08",
+      "published": "2026-11-27",
+      "first_month": "202101",
+      "last_month": "202610"
+    }
+  ],
+  "row_counts": {
+    "raw_cso.raw_cso_cpi_food": 7918,
+    "raw_cso.raw_cso_rsi_2021_base": 350,
+    "raw_cso.raw_cso_rsi_2015_base": 390,
+    "snapshots.snp_cso__retail_sales_revisions": 350,
+    "main.fct_food_inflation_monthly": 6970,
+    "main.mart_food_category_surge_ranking": 74,
+    "main.mart_grocery_price_vs_volume": 470,
+    "main.mart_retail_vs_2019_and_2021": 5
+  },
+  "series": {
+    "food_and_drink_series": 73,
+    "ranked_foods": 59,
+    "ranked_classes": 16
+  },
+  "all_prices_and_food_prices": [
+    {
+      "coicop_code": "CP00",
+      "coicop_label": "All Items",
+      "cum_inflation_jan2019_to_latest_pct": 30.4,
+      "shock_2022_2023_cum_pct": 13.12,
+      "peak_yoy_pct": 9.27,
+      "peak_yoy_month_code": "202210",
+      "latest_yoy_pct": 4.24
+    },
+    {
+      "coicop_code": "CP01",
+      "coicop_label": "Food and non-alcoholic beverages",
+      "cum_inflation_jan2019_to_latest_pct": 25.12,
+      "shock_2022_2023_cum_pct": 18.06,
+      "peak_yoy_pct": 13.12,
+      "peak_yoy_month_code": "202304",
+      "latest_yoy_pct": 0.75
+    }
+  ],
+  "fastest_rising_foods": [
+    {
+      "place": 1,
+      "place_on_yearly_averages": 1,
+      "coicop_code": "CP011223",
+      "coicop_label": "Meat of goats, lambs and sheep, fresh, chilled or frozen",
+      "cum_inflation_jan2019_to_latest_pct": 58.73,
+      "change_2019_avg_to_latest_year_avg_pct": 61.23,
+      "shock_2022_2023_cum_pct": 13.77,
+      "latest_yoy_pct": 2.38
+    },
+    {
+      "place": 2,
+      "place_on_yearly_averages": 2,
+      "coicop_code": "CP01181",
+      "coicop_label": "Cane sugar and beet sugar",
+      "cum_inflation_jan2019_to_latest_pct": 50.23,
+      "change_2019_avg_to_latest_year_avg_pct": 52.74,
+      "shock_2022_2023_cum_pct": 61.55,
+      "latest_yoy_pct": -2.61
+    },
+    {
+      "place": 3,
+      "place_on_yearly_averages": 13,
+      "coicop_code": "CP01133",
+      "coicop_label": "Fish preparations",
+      "cum_inflation_jan2019_to_latest_pct": 46.74,
+      "change_2019_avg_to_latest_year_avg_pct": 30.38,
+      "shock_2022_2023_cum_pct": 12.49,
+      "latest_yoy_pct": 9.76
+    },
+    {
+      "place": 4,
+      "place_on_yearly_averages": 3,
+      "coicop_code": "CP011221",
+      "coicop_label": "Meat of bovine animals, fresh, chilled or frozen",
+      "cum_inflation_jan2019_to_latest_pct": 44.44,
+      "change_2019_avg_to_latest_year_avg_pct": 44.86,
+      "shock_2022_2023_cum_pct": 16.69,
+      "latest_yoy_pct": 1.96
+    },
+    {
+      "place": 5,
+      "place_on_yearly_averages": 4,
+      "coicop_code": "CP01141",
+      "coicop_label": "Raw and whole milk",
+      "cum_inflation_jan2019_to_latest_pct": 40.7,
+      "change_2019_avg_to_latest_year_avg_pct": 41.75,
+      "shock_2022_2023_cum_pct": 28.87,
+      "latest_yoy_pct": -1.8
+    },
+    {
+      "place": 6,
+      "place_on_yearly_averages": 5,
+      "coicop_code": "CP0126",
+      "coicop_label": "Soft drinks",
+      "cum_inflation_jan2019_to_latest_pct": 40.5,
+      "change_2019_avg_to_latest_year_avg_pct": 39.66,
+      "shock_2022_2023_cum_pct": 22.7,
+      "latest_yoy_pct": 2.63
+    },
+    {
+      "place": 7,
+      "place_on_yearly_averages": 8,
+      "coicop_code": "CP01148",
+      "coicop_label": "Eggs",
+      "cum_inflation_jan2019_to_latest_pct": 39.23,
+      "change_2019_avg_to_latest_year_avg_pct": 36.6,
+      "shock_2022_2023_cum_pct": 26.42,
+      "latest_yoy_pct": 5.73
+    },
+    {
+      "place": 8,
+      "place_on_yearly_averages": 11,
+      "coicop_code": "CP0121",
+      "coicop_label": "Fruit and vegetable juices",
+      "cum_inflation_jan2019_to_latest_pct": 38.32,
+      "change_2019_avg_to_latest_year_avg_pct": 33.02,
+      "shock_2022_2023_cum_pct": 22.85,
+      "latest_yoy_pct": 3.27
+    },
+    {
+      "place": 9,
+      "place_on_yearly_averages": 10,
+      "coicop_code": "CP01161",
+      "coicop_label": "Dates, figs and tropical fruits, fresh",
+      "cum_inflation_jan2019_to_latest_pct": 37.7,
+      "change_2019_avg_to_latest_year_avg_pct": 34.26,
+      "shock_2022_2023_cum_pct": 13.77,
+      "latest_yoy_pct": 4.4
+    },
+    {
+      "place": 10,
+      "place_on_yearly_averages": 6,
+      "coicop_code": "CP01169",
+      "coicop_label": "Fruits and nuts, ground, and in other preparations",
+      "cum_inflation_jan2019_to_latest_pct": 33.12,
+      "change_2019_avg_to_latest_year_avg_pct": 38.78,
+      "shock_2022_2023_cum_pct": 21.36,
+      "latest_yoy_pct": -2.87
+    },
+    {
+      "place": 11,
+      "place_on_yearly_averages": 15,
+      "coicop_code": "CP01113",
+      "coicop_label": "Bread and bakery products",
+      "cum_inflation_jan2019_to_latest_pct": 32.63,
+      "change_2019_avg_to_latest_year_avg_pct": 29.34,
+      "shock_2022_2023_cum_pct": 19.76,
+      "latest_yoy_pct": 1.81
+    },
+    {
+      "place": 12,
+      "place_on_yearly_averages": 12,
+      "coicop_code": "CP01142",
+      "coicop_label": "Skimmed milk",
+      "cum_inflation_jan2019_to_latest_pct": 31.92,
+      "change_2019_avg_to_latest_year_avg_pct": 32.78,
+      "shock_2022_2023_cum_pct": 22.1,
+      "latest_yoy_pct": -1.71
+    },
+    {
+      "place": 13,
+      "place_on_yearly_averages": 17,
+      "coicop_code": "CP01146",
+      "coicop_label": "Yoghurt and similar products",
+      "cum_inflation_jan2019_to_latest_pct": 31.35,
+      "change_2019_avg_to_latest_year_avg_pct": 28.75,
+      "shock_2022_2023_cum_pct": 17.51,
+      "latest_yoy_pct": -0.58
+    },
+    {
+      "place": 14,
+      "place_on_yearly_averages": 9,
+      "coicop_code": "CP01185",
+      "coicop_label": "Chocolate, cocoa and cocoa-based food products",
+      "cum_inflation_jan2019_to_latest_pct": 30.97,
+      "change_2019_avg_to_latest_year_avg_pct": 36.41,
+      "shock_2022_2023_cum_pct": 19.19,
+      "latest_yoy_pct": 2.25
+    },
+    {
+      "place": 15,
+      "place_on_yearly_averages": 20,
+      "coicop_code": "CP01147",
+      "coicop_label": "Milk-based dessert and beverages",
+      "cum_inflation_jan2019_to_latest_pct": 29.93,
+      "change_2019_avg_to_latest_year_avg_pct": 26.96,
+      "shock_2022_2023_cum_pct": 23.61,
+      "latest_yoy_pct": 4.66
+    }
+  ],
+  "retail_vs_2019_and_2021": [
+    {
+      "nace_sector_code": "4711",
+      "nace_sector_label": "Retail sale in non-specialised stores with food, beverages or tobacco predominating (4711)",
+      "latest_year_first_month": "2025-11-01",
+      "latest_year_last_month": "2026-10-01",
+      "months_in_latest_year": 12,
+      "volume_index_2019": 88.72,
+      "volume_index_2021": 99.82,
+      "volume_index_latest_year": 97.88,
+      "volume_change_vs_2019_pct": 10.32,
+      "volume_change_vs_2021_pct": -1.95,
+      "value_change_vs_2019_pct": 35.4,
+      "value_change_vs_2021_pct": 20.62,
+      "food_price_change_vs_2019_pct": 24.77,
+      "food_price_change_vs_2021_pct": 26.83,
+      "source_of_2019_figures": "Older CSO series (RSM05), joined on at its 2021 average",
+      "source_of_2021_figures": "Current CSO series (RSM08)",
+      "series_gap_volume_2023_pct": -0.29,
+      "series_gap_value_2023_pct": 0.23,
+      "series_agree_within_2_pct": true
+    },
+    {
+      "nace_sector_code": "V3970",
+      "nace_sector_label": "All retail businesses",
+      "latest_year_first_month": "2025-11-01",
+      "latest_year_last_month": "2026-10-01",
+      "months_in_latest_year": 12,
+      "volume_index_2019": 93.65,
+      "volume_index_2021": 99.83,
+      "volume_index_latest_year": 116.83,
+      "volume_change_vs_2019_pct": 24.76,
+      "volume_change_vs_2021_pct": 17.03,
+      "value_change_vs_2019_pct": 39.88,
+      "value_change_vs_2021_pct": 31.16,
+      "food_price_change_vs_2019_pct": 24.77,
+      "food_price_change_vs_2021_pct": 26.83,
+      "source_of_2019_figures": "Older CSO series (RSM05), joined on at its 2021 average",
+      "source_of_2021_figures": "Current CSO series (RSM08)",
+      "series_gap_volume_2023_pct": -7.76,
+      "series_gap_value_2023_pct": -4.68,
+      "series_agree_within_2_pct": false
+    },
+    {
+      "nace_sector_code": "X1330",
+      "nace_sector_label": "All retail businesses, excluding motor trades, automotive fuel and bars",
+      "latest_year_first_month": "2025-11-01",
+      "latest_year_last_month": "2026-10-01",
+      "months_in_latest_year": 12,
+      "volume_index_2019": 89.61,
+      "volume_index_2021": 98.48,
+      "volume_index_latest_year": 112.28,
+      "volume_change_vs_2019_pct": 25.29,
+      "volume_change_vs_2021_pct": 14.01,
+      "value_change_vs_2019_pct": 33.46,
+      "value_change_vs_2021_pct": 25.08,
+      "food_price_change_vs_2019_pct": 24.77,
+      "food_price_change_vs_2021_pct": 26.83,
+      "source_of_2019_figures": "Older CSO series (RSM05), joined on at its 2021 average",
+      "source_of_2021_figures": "Current CSO series (RSM08)",
+      "series_gap_volume_2023_pct": -8.32,
+      "series_gap_value_2023_pct": -5.31,
+      "series_agree_within_2_pct": false
+    },
+    {
+      "nace_sector_code": "X1340",
+      "nace_sector_label": "Retail sale of food (4711,4721 to 4729)",
+      "latest_year_first_month": "2025-11-01",
+      "latest_year_last_month": "2026-10-01",
+      "months_in_latest_year": 12,
+      "volume_index_2019": 88.33,
+      "volume_index_2021": 99.98,
+      "volume_index_latest_year": 96.51,
+      "volume_change_vs_2019_pct": 9.26,
+      "volume_change_vs_2021_pct": -3.47,
+      "value_change_vs_2019_pct": 33.96,
+      "value_change_vs_2021_pct": 18.91,
+      "food_price_change_vs_2019_pct": 24.77,
+      "food_price_change_vs_2021_pct": 26.83,
+      "source_of_2019_figures": "Older CSO series (RSM05), joined on at its 2021 average",
+      "source_of_2021_figures": "Current CSO series (RSM08)",
+      "series_gap_volume_2023_pct": -0.32,
+      "series_gap_value_2023_pct": 0.06,
+      "series_agree_within_2_pct": true
+    },
+    {
+      "nace_sector_code": "X1360",
+      "nace_sector_label": "Retail sale of food, beverages and tobacco in specialised stores (4721 to 4729)",
+      "latest_year_first_month": "2025-11-01",
+      "latest_year_last_month": "2026-10-01",
+      "months_in_latest_year": 12,
+      "volume_index_2019": 84.47,
+      "volume_index_2021": 100.71,
+      "volume_index_latest_year": 82.14,
+      "volume_change_vs_2019_pct": -2.75,
+      "volume_change_vs_2021_pct": -18.44,
+      "value_change_vs_2019_pct": 19.12,
+      "value_change_vs_2021_pct": 2.0,
+      "food_price_change_vs_2019_pct": 24.77,
+      "food_price_change_vs_2021_pct": 26.83,
+      "source_of_2019_figures": "Older CSO series (RSM05), joined on at its 2021 average",
+      "source_of_2021_figures": "Current CSO series (RSM08)",
+      "series_gap_volume_2023_pct": 1.31,
+      "series_gap_value_2023_pct": -0.45,
+      "series_agree_within_2_pct": true
+    }
+  ],
+  "supermarkets_and_food_prices": {
+    "volume_index_first_half_of_2021": 102.0,
+    "volume_index_december_2021": 96.3,
+    "volume_index_december_2023": 95.4,
+    "volume_change_december_2021_to_december_2023_pct": -0.93,
+    "food_price_change_december_2021_to_december_2023_pct": 18.06,
+    "food_inflation_december_2021_pct": 1.56
+  },
+  "supermarkets_by_year": [
+    {
+      "year": 2019,
+      "volume_change_on_year_before_pct": null,
+      "food_price_change_on_year_before_pct": null
+    },
+    {
+      "year": 2020,
+      "volume_change_on_year_before_pct": 12.06,
+      "food_price_change_on_year_before_pct": -1.39
+    },
+    {
+      "year": 2021,
+      "volume_change_on_year_before_pct": 0.4,
+      "food_price_change_on_year_before_pct": -0.25
+    },
+    {
+      "year": 2022,
+      "volume_change_on_year_before_pct": -4.9,
+      "food_price_change_on_year_before_pct": 6.89
+    },
+    {
+      "year": 2023,
+      "volume_change_on_year_before_pct": 0.44,
+      "food_price_change_on_year_before_pct": 9.81
+    },
+    {
+      "year": 2024,
+      "volume_change_on_year_before_pct": -0.17,
+      "food_price_change_on_year_before_pct": 2.61
+    },
+    {
+      "year": 2025,
+      "volume_change_on_year_before_pct": 1.7,
+      "food_price_change_on_year_before_pct": 3.98
+    }
+  ],
+  "snapshot": {
+    "rows": 350,
+    "revised_figures_captured": 0,
+    "cso_releases_loaded": 1
+  }
+}

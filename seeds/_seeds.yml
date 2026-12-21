@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: cso_series_expected
+    description: >
+      The 74 price series and the five retail series in each CSO retail table that this project expects, with the CSO's
+      own names, as published on 22 December 2026. A test fails if one goes missing, arrives under
+      another name, or isn't on this list.
+    config:
+      column_types: { cso_table_id: varchar, series_code: varchar, series_label: varchar }

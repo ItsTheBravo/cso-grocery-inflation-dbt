@@ -1,0 +1,15 @@
+version: 2
+
+snapshots:
+  - name: snp_cso__retail_sales_revisions
+    description: >
+      Designed to keep both versions when the CSO revises a retail figure: the old row gets an end date (`dbt_valid_to`)
+      and the new one becomes current. None has been captured yet, because only one CSO release has been loaded. It only
+      builds up history in a database that is kept between releases, which CI's is not.
+    columns:
+      - name: dbt_scd_id
+        data_tests: [unique, not_null]
+      - name: rsi_sector_month_key
+        data_tests: [not_null]
+      - name: dbt_valid_from
+        data_tests: [not_null]

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cso-grocery-inflation-dbt"
+version = "1.0.0"
+description = "Irish food prices and supermarket sales from CSO open data, built and tested with dbt Core and DuckDB"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "ItsTheBravo" }]
+dependencies = [
+  "dbt-core==1.12.8",
+  "dbt-duckdb==1.12.0",
+  "duckdb==2.0.1",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+  "matplotlib>=3.9",
+  "pillow>=10.0",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests_py"]
+pythonpath = ["scripts"]
+addopts = "-ra -q --strict-markers"
+markers = [
+  "saved_extract: compares the README with the CSO data saved in this repo, so it only applies to that data",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

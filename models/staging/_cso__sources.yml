@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw_cso
+    description: >
+      Three open data tables from Ireland's Central Statistics Office (CSO), loaded from its PxStat API into the
+      DuckDB schema `raw_cso`. Licence: CC BY 4.0. Freshness is measured from the time the CSO published each table,
+      not from the time it was loaded here.
+    schema: raw_cso
+    loaded_at_field: "try_cast(cso_published_updated_utc as timestamp)"
+    freshness:
+      warn_after: { count: 35, period: day }
+      error_after: { count: 65, period: day }
+    tables:
+      - name: raw_cso_cpi_food
+        description: >
+          CSO table [CPM24](https://data.cso.ie/table/CPM24), Consumer Price Index (December 2023 = 100), monthly from
+          January 2018. Holds all items (CP00) and the 73 food and non-alcoholic drink series (CP01 and everything
+          under it).
+        columns:
+          - name: month_code
+            description: "Month as YYYYMM, for example 202611."
+            data_tests: [not_null]
+          - name: series_code
+            description: "CSO code for the item, for example CP01 (food and non-alcoholic drinks)."
+            data_tests: [not_null]
+
+      - name: raw_cso_rsi_2021_base
+        description: >
+          CSO table [RSM08](https://data.cso.ie/table/RSM08), Retail Sales Index (2021 = 100), monthly from January 2021:
+          sales value and volume for five retail sales series.
+        columns:
+          - name: month_code
+            data_tests: [not_null]
+          - name: series_code
+            data_tests: [not_null]
+
+      - name: raw_cso_rsi_2015_base
+        description: >
+          CSO table [RSM05](https://data.cso.ie/table/RSM05), the older Retail Sales Index (2015 = 100), January 2018 to
+          June 2024. The CSO marks it as archived, so it has no freshness check. It is here because it covers 2019 and 2020.
+        config:
+          freshness: null
+        columns:
+          - name: month_code
+            data_tests: [not_null]
+          - name: series_code
+            data_tests: [not_null]

@@ -1,0 +1,289 @@
+{
+  "completed_at_utc": "2026-12-22T19:28:37Z",
+  "untouched_copy_passed": true,
+  "faults_planted": 33,
+  "faults_caught": 33,
+  "faults": [
+    {
+      "name": "value_and_volume_swapped",
+      "what_was_broken": "Sales value and sales volume swapped, but not the CSO's own yearly changes",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_prices_follow_food_cpi",
+        "assert_retail_yoy_matches_published"
+      ]
+    },
+    {
+      "name": "value_and_volume_swapped_everywhere",
+      "what_was_broken": "Sales value and sales volume swapped in every column, so they still agree with each other",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_prices_follow_food_cpi"
+      ]
+    },
+    {
+      "name": "supermarket_figure_times_ten",
+      "what_was_broken": "Latest supermarket volume multiplied by ten",
+      "caught": true,
+      "caught_by": [
+        "assert_no_sudden_jumps_in_food_sales",
+        "assert_retail_prices_follow_food_cpi",
+        "assert_retail_yoy_matches_published",
+        "index_in_range_mart_grocery_price_vs_volume_volume_index_sa_2021base__200__40"
+      ]
+    },
+    {
+      "name": "older_supermarket_figures_times_ten",
+      "what_was_broken": "Supermarket value and volume for June 2019 both multiplied by ten in the older series",
+      "caught": true,
+      "caught_by": [
+        "assert_no_sudden_jumps_in_food_sales",
+        "index_in_range_mart_grocery_price_vs_volume_value_index_sa_2021base__200__40",
+        "index_in_range_mart_grocery_price_vs_volume_volume_index_sa_2021base__200__40"
+      ]
+    },
+    {
+      "name": "join_removed",
+      "what_was_broken": "2019 and 2020 left on the older series' own scale, not joined to the current one",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_prices_follow_food_cpi"
+      ]
+    },
+    {
+      "name": "years_2019_and_2020_dropped",
+      "what_was_broken": "2019 and 2020 left out of the retail series altogether",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_months_complete"
+      ]
+    },
+    {
+      "name": "shop_types_mixed_up",
+      "what_was_broken": "Supermarkets labelled as specialised food shops, and the reverse",
+      "caught": true,
+      "caught_by": [
+        "assert_every_expected_series_arrived",
+        "assert_old_and_new_retail_series_agree"
+      ]
+    },
+    {
+      "name": "seasonal_adjustment_ignored",
+      "what_was_broken": "Unadjusted retail figures used in place of the seasonally adjusted ones",
+      "caught": true,
+      "caught_by": [
+        "assert_no_sudden_jumps_in_food_sales",
+        "assert_retail_yoy_matches_published"
+      ]
+    },
+    {
+      "name": "retail_dates_a_month_late",
+      "what_was_broken": "Every current retail figure dated one month late",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_months_complete"
+      ]
+    },
+    {
+      "name": "retail_month_missing",
+      "what_was_broken": "One month of supermarket figures missing",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_months_complete",
+        "assert_retail_yoy_matches_published"
+      ]
+    },
+    {
+      "name": "headline_uses_wrong_year",
+      "what_was_broken": "The comparison with 2019 made against 2020 instead",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_headline_matches_cso_tables"
+      ]
+    },
+    {
+      "name": "all_items_used_as_food_prices",
+      "what_was_broken": "Prices of all items set against retail sales in place of food prices",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_mart_uses_food_prices",
+        "assert_retail_prices_follow_food_cpi"
+      ]
+    },
+    {
+      "name": "food_price_times_ten",
+      "what_was_broken": "One food price index multiplied by ten",
+      "caught": true,
+      "caught_by": [
+        "assert_cpi_yoy_reconciles_with_published",
+        "index_in_range_fct_food_inflation_monthly_cpi_index_dec2023_base__200__40"
+      ]
+    },
+    {
+      "name": "wrong_start_month",
+      "what_was_broken": "Price rises measured from January 2020 but labelled January 2019",
+      "caught": true,
+      "caught_by": [
+        "assert_jan2019_rebase_equals_100"
+      ]
+    },
+    {
+      "name": "foods_ranked_against_their_own_parts",
+      "what_was_broken": "Broad food groups ranked alongside the foods inside them",
+      "caught": true,
+      "caught_by": [
+        "assert_food_ranking_matches_cso_table",
+        "assert_ranked_foods_do_not_overlap"
+      ]
+    },
+    {
+      "name": "ranking_upside_down",
+      "what_was_broken": "Foods ranked from the smallest price rise to the biggest",
+      "caught": true,
+      "caught_by": [
+        "assert_food_ranking_matches_cso_table"
+      ]
+    },
+    {
+      "name": "sugar_missing",
+      "what_was_broken": "Every sugar price missing from the download",
+      "caught": true,
+      "caught_by": [
+        "assert_every_expected_series_arrived",
+        "assert_every_price_has_a_figure_every_month"
+      ]
+    },
+    {
+      "name": "specialised_shops_missing",
+      "what_was_broken": "Specialised food shops missing from both retail tables",
+      "caught": true,
+      "caught_by": [
+        "assert_every_expected_series_arrived"
+      ]
+    },
+    {
+      "name": "only_longest_codes_ranked",
+      "what_was_broken": "Only the foods with the longest codes ranked, which leaves out sugar, fish and milk",
+      "caught": true,
+      "caught_by": [
+        "assert_food_ranking_matches_cso_table"
+      ]
+    },
+    {
+      "name": "price_change_from_wrong_year",
+      "what_was_broken": "The price change shown beside sales measured from 2020 but labelled 2019",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_headline_matches_cso_tables"
+      ]
+    },
+    {
+      "name": "yearly_ranking_from_wrong_year",
+      "what_was_broken": "The ranking on yearly averages measured from 2020 instead of 2019",
+      "caught": true,
+      "caught_by": [
+        "assert_food_ranking_matches_cso_table"
+      ]
+    },
+    {
+      "name": "older_month_half_too_high",
+      "what_was_broken": "Supermarket value and volume for June 2019 both 50% too high in the older series",
+      "caught": true,
+      "caught_by": [
+        "assert_no_sudden_jumps_in_food_sales"
+      ]
+    },
+    {
+      "name": "shop_types_mixed_up_in_both_tables",
+      "what_was_broken": "Supermarkets and specialised food shops swapped in both retail tables, so the two still agree",
+      "caught": true,
+      "caught_by": [
+        "assert_every_expected_series_arrived",
+        "assert_old_and_new_retail_series_agree"
+      ]
+    },
+    {
+      "name": "value_and_volume_swapped_in_older_series",
+      "what_was_broken": "Sales value and sales volume swapped in the older series",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_prices_follow_food_cpi"
+      ]
+    },
+    {
+      "name": "one_month_ten_percent_too_high",
+      "what_was_broken": "Supermarket volume for May 2026 10% too high",
+      "caught": true,
+      "caught_by": [
+        "assert_retail_prices_follow_food_cpi",
+        "assert_retail_yoy_matches_published"
+      ]
+    },
+    {
+      "name": "food_names_mixed_up",
+      "what_was_broken": "The names of lamb and beef swapped",
+      "caught": true,
+      "caught_by": [
+        "assert_every_expected_series_arrived"
+      ]
+    },
+    {
+      "name": "older_dates_a_month_late",
+      "what_was_broken": "Every figure in the older retail series dated one month late",
+      "caught": true,
+      "caught_by": [
+        "assert_old_and_new_retail_series_agree"
+      ]
+    },
+    {
+      "name": "prices_a_month_late",
+      "what_was_broken": "Every price dated one month late",
+      "caught": true,
+      "caught_by": [
+        "assert_every_price_has_a_figure_every_month",
+        "assert_every_price_is_100_in_december_2023"
+      ]
+    },
+    {
+      "name": "prices_a_month_early",
+      "what_was_broken": "Every price dated one month early",
+      "caught": true,
+      "caught_by": [
+        "assert_every_price_is_100_in_december_2023"
+      ]
+    },
+    {
+      "name": "one_food_price_blank",
+      "what_was_broken": "The price of lamb blank for one month",
+      "caught": true,
+      "caught_by": [
+        "assert_every_price_has_a_figure_every_month"
+      ]
+    },
+    {
+      "name": "a_month_of_food_prices_blank",
+      "what_was_broken": "Every food price blank for one month",
+      "caught": true,
+      "caught_by": [
+        "assert_every_price_has_a_figure_every_month",
+        "assert_retail_months_complete"
+      ]
+    },
+    {
+      "name": "unknown_food_added",
+      "what_was_broken": "A food that isn't on the list of expected ones added to the price table",
+      "caught": true,
+      "caught_by": [
+        "assert_every_expected_series_arrived"
+      ]
+    },
+    {
+      "name": "published_yearly_changes_blank",
+      "what_was_broken": "The CSO's own yearly price changes all blank, so there's nothing to check ours against",
+      "caught": true,
+      "caught_by": [
+        "assert_cpi_yoy_reconciles_with_published"
+      ]
+    }
+  ]
+}

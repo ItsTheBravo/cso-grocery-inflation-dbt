@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_cso__cpi_food_monthly
+    description: >
+      CSO table [CPM24](https://data.cso.ie/table/CPM24), cleaned: one row per item and month, with the text turned into
+      dates and numbers. Index values are December 2023 = 100.
+    columns:
+      - name: cpi_series_month_key
+        description: "One value per row: item code and month, for example CP01|202611."
+        data_tests: [unique, not_null]
+      - name: cso_table_id
+        description: "The CSO table this row came from."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["CPM24"]
+      - name: month_date
+        description: "First day of the month."
+        data_tests: [not_null]
+      - name: coicop_code
+        description: "CSO code for the item. Longer codes sit inside shorter ones: CP011221 (beef) is part of CP01 (food)."
+        data_tests: [not_null]
+      - name: hierarchy_level
+        description: "How detailed the item is, from all items down to a single food."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ALL_ITEMS", "DIVISION_2D", "GROUP_3D", "CLASS_4D", "SUBCLASS_5D", "ITEM_6D"]
+      - name: basket_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ALL_ITEMS", "FOOD", "NON_ALCOHOLIC_BEVERAGES"]
+
+  - name: stg_cso__rsi_base2021_monthly
+    description: >
+      CSO table [RSM08](https://data.cso.ie/table/RSM08), cleaned: sales value and volume for five retail sales series,
+      monthly from January 2021 (2021 = 100). `sa` columns are seasonally adjusted, `unadj` columns are not.
+    columns:
+      - name: rsi_sector_month_key
+        data_tests: [unique, not_null]
+      - name: cso_table_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["RSM08"]
+      - name: month_date
+        data_tests: [not_null]
+      - name: nace_sector_code
+        description: >
+          4711 supermarkets and convenience shops, X1360 specialised food, drink and tobacco shops, X1340 all food
+          shops (both of those), X1330 all retail except motor trades, fuel and bars, V3970 all retail.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["4711", "X1340", "X1360", "X1330", "V3970"]
+      - name: value_index_sa
+        data_tests: [not_null]
+      - name: volume_index_sa
+        data_tests: [not_null]
+
+  - name: stg_cso__rsi_base2015_monthly
+    description: >
+      CSO table [RSM05](https://data.cso.ie/table/RSM05), cleaned: the older retail series (2015 = 100), January 2018 to
+      June 2024. Used only for 2019 and 2020, and to check that the two series agree where they overlap.
+    columns:
+      - name: rsi_2015_sector_month_key
+        data_tests: [unique, not_null]
+      - name: cso_table_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["RSM05"]
+      - name: month_date
+        data_tests: [not_null]
+      - name: nace_sector_code
+        data_tests: [not_null]

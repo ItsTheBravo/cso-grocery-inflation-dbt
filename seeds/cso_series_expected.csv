@@ -1,0 +1,85 @@
+cso_table_id,series_code,series_label
+CPM24,CP00,All Items
+CPM24,CP01,Food and non-alcoholic beverages
+CPM24,CP011,Food
+CPM24,CP0111,Cereals and cereal products
+CPM24,CP01111,Cereals
+CPM24,CP01112,Flour of cereals
+CPM24,CP01113,Bread and bakery products
+CPM24,CP01114,Breakfast cereals
+CPM24,CP01115,"Macaroni, noodles, couscous and similar pasta products"
+CPM24,CP01119,Other milled cereal and grain products
+CPM24,CP0112,Meat and other parts of slaughtered land animals
+CPM24,CP01122,"Meat, fresh, chilled or frozen"
+CPM24,CP011221,"Meat of bovine animals, fresh, chilled or frozen"
+CPM24,CP011222,"Meat of pigs, fresh, chilled or frozen"
+CPM24,CP011223,"Meat of goats, lambs and sheep, fresh, chilled or frozen"
+CPM24,CP011224,"Meat of poultry, fresh, chilled or frozen"
+CPM24,CP01123,"Meat, dried, salted, in brine or smoked"
+CPM24,CP01124,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked"
+CPM24,CP01125,"Preparations of meat, offal, blood and other parts of slaughtered animals"
+CPM24,CP0113,Fish and other seafood
+CPM24,CP01131,"Fish, live, fresh, chilled or frozen"
+CPM24,CP01132,"Fish, dried, salted, in brine or smoked"
+CPM24,CP01133,Fish preparations
+CPM24,CP01134,"Other seafood, live, fresh, chilled or frozen"
+CPM24,CP0114,"Milk, other dairy products and eggs"
+CPM24,CP01141,Raw and whole milk
+CPM24,CP01142,Skimmed milk
+CPM24,CP01143,Other milk and cream
+CPM24,CP01144,Non-animal milk
+CPM24,CP01145,Cheese
+CPM24,CP01146,Yoghurt and similar products
+CPM24,CP01147,Milk-based dessert and beverages
+CPM24,CP01148,Eggs
+CPM24,CP0115,Oils and fats
+CPM24,CP01151,Vegetable oils
+CPM24,CP01152,Butter and other oils and fats derived from milk
+CPM24,CP01153,Margarine and similar preparations
+CPM24,CP0116,Fruits and nuts
+CPM24,CP01161,"Dates, figs and tropical fruits, fresh"
+CPM24,CP01162,"Citrus fruits, fresh"
+CPM24,CP01163,"Stone fruits and pome fruits, fresh"
+CPM24,CP01164,"Berries, fresh"
+CPM24,CP01165,"Other fruits, fresh"
+CPM24,CP01167,"Fruits, dried and dehydrated"
+CPM24,CP01168,"Nuts, in shell or shelled"
+CPM24,CP01169,"Fruits and nuts, ground, and in other preparations"
+CPM24,CP0117,"Vegetables, tubers and pulses"
+CPM24,CP01171,"Leafy or stem vegetables, fresh or chilled"
+CPM24,CP01172,"Fruit-bearing vegetables, fresh or chilled"
+CPM24,CP01174,"Other vegetables, fresh or chilled"
+CPM24,CP01175,"Tubers, fresh or chilled"
+CPM24,CP01178,"Vegetables, tubers, frozen"
+CPM24,CP01179,"Vegetables, tubers and pulses ground and in other preparations"
+CPM24,CP0118,"Sugar, confectionery and desserts"
+CPM24,CP01181,Cane sugar and beet sugar
+CPM24,CP01182,Other sugars and sugar substitutes
+CPM24,CP01183,"Jams, marmalades, fruit jellies, purées and pastes, and honey"
+CPM24,CP01185,"Chocolate, cocoa and cocoa-based food products"
+CPM24,CP01186,"Ice, ice cream and sorbets"
+CPM24,CP01189,Other sugar confectionery and desserts n.e.c.
+CPM24,CP0119,Ready-made food and other food products
+CPM24,CP01191,Ready-made food
+CPM24,CP01192,Baby food
+CPM24,CP01193,"Salt, condiments and sauces"
+CPM24,CP01194,"Spices, culinary herbs and seeds"
+CPM24,CP01199,Other food products n.e.c.
+CPM24,CP012,Non-alcoholic beverages
+CPM24,CP0121,Fruit and vegetable juices
+CPM24,CP0122,Coffee and coffee substitutes
+CPM24,CP0123,Tea
+CPM24,CP0124,Cocoa drinks
+CPM24,CP0125,Water
+CPM24,CP0126,Soft drinks
+CPM24,CP0129,Other non-alcoholic beverages
+RSM05,4711,"Retail sale in non-specialised stores with food, beverages or tobacco predominating (4711)"
+RSM05,V3970,All retail businesses
+RSM05,X1330,"All retail businesses, excluding motor trades, automotive fuel and bars"
+RSM05,X1340,"Retail sale of food (4711,4721 to 4729)"
+RSM05,X1360,"Retail sale of food, beverages and tobacco in specialised stores (4721 to 4729)"
+RSM08,4711,"Retail sale in non-specialised stores with food, beverages or tobacco predominating (4711)"
+RSM08,V3970,All retail businesses
+RSM08,X1330,"All retail businesses, excluding motor trades, automotive fuel and bars"
+RSM08,X1340,"Retail sale of food (4711,4721 to 4729)"
+RSM08,X1360,"Retail sale of food, beverages and tobacco in specialised stores (4721 to 4729)"

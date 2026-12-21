@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-12-22T18:10:56Z",
+  "source_portal": "https://data.cso.ie/",
+  "pxstat_api_base": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset",
+  "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), CSO Ireland",
+  "cubes": {
+    "CPM24": {
+      "link": "https://data.cso.ie/table/CPM24",
+      "title": "Consumer Price Index",
+      "cso_updated_utc": "2026-12-10T11:00:00.000Z",
+      "min_month": "201801",
+      "max_month": "202611",
+      "file": "raw_cso_cpi_food.csv.gz",
+      "rows": 7918,
+      "gz_bytes": 75408,
+      "gz_sha256": "7dd867aca16058b4db32bf743b439213625da092378466e6f7f39c5a29b2b4c7",
+      "columns": [
+        "cso_table_id",
+        "cso_published_updated_utc",
+        "month_code",
+        "month_label",
+        "series_code",
+        "series_label",
+        "cpi_index_raw",
+        "cpi_mom_raw",
+        "cpi_yoy_raw"
+      ]
+    },
+    "RSM08": {
+      "link": "https://data.cso.ie/table/RSM08",
+      "title": "Retail Sales Index (NACE Rev 2) (Base Year 2021=100)",
+      "cso_updated_utc": "2026-11-27T11:00:00.000Z",
+      "min_month": "202101",
+      "max_month": "202610",
+      "file": "raw_cso_rsi_2021_base.csv.gz",
+      "rows": 350,
+      "gz_bytes": 7762,
+      "gz_sha256": "e21e249044cc8f1417974ffa940ae2d8bdb845174c779bdbb830f9d2bf99b481",
+      "columns": [
+        "cso_table_id",
+        "cso_published_updated_utc",
+        "month_code",
+        "month_label",
+        "series_code",
+        "series_label",
+        "RSM08C01",
+        "RSM08C02",
+        "RSM08C03",
+        "RSM08C04",
+        "RSM08C05",
+        "RSM08C06",
+        "RSM08C07",
+        "RSM08C08"
+      ]
+    },
+    "RSM05": {
+      "link": "https://data.cso.ie/table/RSM05",
+      "title": "Retail Sales Index (NACE Rev 2) (Base 2015=100)",
+      "cso_updated_utc": "2024-07-30T11:00:00.000Z",
+      "min_month": "201801",
+      "max_month": "202406",
+      "file": "raw_cso_rsi_2015_base.csv.gz",
+      "rows": 390,
+      "gz_bytes": 6066,
+      "gz_sha256": "b17743a7d64e7604382cf7eed4f442e3c453a3198ed0bfa1b1fa5106aa2465db",
+      "columns": [
+        "cso_table_id",
+        "cso_published_updated_utc",
+        "month_code",
+        "month_label",
+        "series_code",
+        "series_label",
+        "RSM05C01",
+        "RSM05C02",
+        "RSM05C03",
+        "RSM05C04"
+      ]
+    }
+  }
+}

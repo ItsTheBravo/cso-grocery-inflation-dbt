@@ -1,0 +1,82 @@
+name: CI & dbt Docs
+
+on:
+  push:
+    branches: [main, "**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  dbt-build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Check the Python code with Ruff
+        run: ruff check scripts tests_py
+
+      - name: Build from the saved CSO data (freshness, dbt build, dbt tests, dbt docs)
+        run: python scripts/build_all.py --mode cache
+
+      - name: Plant faults one at a time and check the tests catch every one
+        run: python scripts/run_fault_tests.py
+
+      - name: Save the findings and draw the pictures
+        run: python scripts/export_findings_and_charts.py
+
+      - name: Run the Python tests, including the README against the results
+        run: pytest -v
+
+      - name: Collect the dbt docs site
+        run: |
+          mkdir -p _site
+          cp target/static_index.html _site/index.html
+          cp target/manifest.json _site/manifest.json
+          cp target/catalog.json _site/catalog.json
+
+      - name: Upload the dbt docs and the results
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs-site
+          path: |
+            _site
+            artifacts
+
+      - name: Upload Pages artifact (when repository is public)
+        if: github.ref == 'refs/heads/main' && !github.event.repository.private
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy-pages:
+    needs: dbt-build-and-test
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy dbt Docs & Lineage Graph to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

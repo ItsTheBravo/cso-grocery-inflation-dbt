@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_cso__cpi_rebased
+    description: >
+      The price series from January 2019, restated so that January 2019 = 100 and so that the 2021 average = 100. Also
+      marks the most detailed items (`is_leaf_food_item`), so a food is never ranked against its own parts.
+    columns:
+      - name: cpi_series_month_key
+        data_tests: [unique, not_null]
+      - name: month_date
+        data_tests: [not_null]
+      - name: coicop_code
+        data_tests: [not_null]
+
+  - name: int_cso__retail_older_series_rescaled
+    description: >
+      The older retail series (RSM05), multiplied by one factor per sector so that its 2021 average equals the current
+      series' (RSM08). This is the join that makes a comparison with 2019 possible. All its months are kept, so the two
+      series can be checked against each other from January 2021 to June 2024.
+    columns:
+      - name: rsi_sector_month_key
+        data_tests: [unique, not_null]
+      - name: value_index_sa_2021base
+        data_tests: [not_null]
+      - name: volume_index_sa_2021base
+        data_tests: [not_null]
+
+  - name: int_cso__retail_sales_unified
+    description: >
+      One monthly retail series from January 2019 (2021 = 100). 2019 and 2020 come from the older series, rescaled.
+      2021 onwards comes from the current rows of the snapshot. `index_basis` says which is which.
+    columns:
+      - name: rsi_sector_month_key
+        data_tests: [unique, not_null]
+      - name: index_basis
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["NATIVE_RSM08_2021_BASE", "CHAIN_LINKED_RSM05_2015_BASE"]
+      - name: implied_retail_deflator_2021base
+        description: "Value divided by volume, times 100: the price change implied by the retail figures."
+        data_tests: [not_null]
